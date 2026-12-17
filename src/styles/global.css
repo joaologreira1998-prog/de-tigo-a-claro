@@ -379,6 +379,19 @@ summary {
   background: var(--ok-soft);
 }
 
+.repo-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.75rem;
+  padding: 0.55rem 1.25rem;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--card);
+  font-weight: 650;
+  text-decoration: none;
+}
+
 .benefits {
   padding-left: 2.75rem;
 }
