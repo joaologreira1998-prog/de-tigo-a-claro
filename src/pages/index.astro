@@ -1,0 +1,201 @@
+---
+import Base from '../layouts/Base.astro';
+import { DOC_TYPES, MOBILE_PATTERN } from '../lib/request';
+---
+
+<Base
+  title="De Tigo a Claro: cancela Tigo y pide Claro en minutos"
+  description="Genera gratis las solicitudes para cancelar tus servicios Tigo y pedir la instalación de Claro. Tú las envías; tus datos no salen de tu navegador."
+>
+  <section class="intro">
+    <h1>Cámbiate de Tigo a Claro sin vueltas</h1>
+    <p>
+      Llena un formulario corto y recibe las solicitudes listas, con el destinatario correcto y la
+      norma que te respalda. Tú las envías desde tu correo o WhatsApp.
+    </p>
+  </section>
+
+  <form id="wizard">
+    <fieldset>
+      <legend>1. ¿Qué tienes con Tigo?</legend>
+      <label class="choice">
+        <input type="checkbox" name="home" /> Hogar (internet, TV o fijo)
+      </label>
+      <label class="choice">
+        <input type="checkbox" name="mobile" /> Móvil
+      </label>
+    </fieldset>
+
+    <fieldset data-when="mobile" hidden disabled>
+      <legend>¿Quieres conservar tu número?</legend>
+      <label class="choice">
+        <input type="radio" name="keepNumber" value="yes" checked /> Sí, lo paso a Claro
+        (portabilidad)
+      </label>
+      <label class="choice">
+        <input type="radio" name="keepNumber" value="no" /> No, cancelo la línea y pierdo el número
+      </label>
+    </fieldset>
+
+    <fieldset>
+      <legend>¿Tu factura venía de Movistar?</legend>
+      <label class="choice">
+        <input type="radio" name="provider" value="tigo" checked /> No, siempre fue Tigo
+      </label>
+      <label class="choice">
+        <input type="radio" name="provider" value="coltel" /> Sí, era Movistar
+      </label>
+    </fieldset>
+
+    <fieldset>
+      <legend>2. Tus datos</legend>
+      <p class="hint">Deben ser los del titular del contrato.</p>
+      <label>
+        Nombres y apellidos
+        <input name="fullName" autocomplete="name" required minlength="5" />
+      </label>
+      <div class="row">
+        <label>
+          Tipo de documento
+          <select name="docType">
+            {Object.entries(DOC_TYPES).map(([value, { label }]) => (
+              <option value={value}>{label}</option>
+            ))}
+          </select>
+        </label>
+        <label>
+          Número de documento
+          <input name="docNumber" required pattern={DOC_TYPES.CC.pattern} />
+        </label>
+      </div>
+      <label>
+        Correo
+        <input name="email" type="email" autocomplete="email" required />
+        <span class="hint">Usa el correo que tienes registrado con Tigo.</span>
+      </label>
+      <label>
+        Celular de contacto
+        <input
+          name="phone"
+          type="tel"
+          autocomplete="tel-national"
+          inputmode="numeric"
+          required
+          pattern={MOBILE_PATTERN}
+          title="10 dígitos, empieza por 3"
+        />
+        <span class="hint">A este número te llamará el asesor de Claro.</span>
+      </label>
+    </fieldset>
+
+    <fieldset data-when="home" hidden disabled>
+      <legend>Servicio hogar</legend>
+      <label>
+        Número de contrato o cuenta Tigo
+        <input name="homeContract" required inputmode="numeric" />
+        <span class="hint">Está en la parte superior de tu factura.</span>
+      </label>
+      <label>
+        Dirección de instalación
+        <input name="address" autocomplete="street-address" required />
+      </label>
+      <label>
+        Ciudad o municipio
+        <input name="city" autocomplete="address-level2" required />
+      </label>
+      <label>
+        Día de corte de tu factura (opcional)
+        <input name="cutoffDay" type="number" min="1" max="31" inputmode="numeric" />
+        <span class="hint">
+          Con este dato te decimos hasta qué día cancelar para no pagar otro mes.
+        </span>
+      </label>
+    </fieldset>
+
+    <fieldset data-when="mobile" hidden disabled>
+      <legend>Líneas móviles</legend>
+      <label>
+        Números de tus líneas Tigo
+        <textarea
+          name="mobileLines"
+          rows="2"
+          required
+          placeholder="3001234567, 3007654321"
+        ></textarea>
+        <span class="hint">Sepáralos con comas.</span>
+      </label>
+    </fieldset>
+
+    <button type="submit" class="primary">
+      Generar mis solicitudes
+    </button>
+  </form>
+
+  <section id="resultado" hidden aria-live="polite">
+    <h2>Tu plan, en este orden</h2>
+    <ol id="steps" class="steps"></ol>
+    <div class="result-actions">
+      <button type="button" id="print">
+        Guardar todo como PDF
+      </button>
+      <button type="button" id="clear">
+        Borrar mis datos
+      </button>
+    </div>
+    <aside class="rights">
+      <h3>Lo que la norma te garantiza</h3>
+      <ul>
+        <li>Puedes terminar el contrato en cualquier momento y sin requisitos adicionales.</li>
+        <li>
+          La terminación aplica desde el corte de facturación si la pides al menos 3 días hábiles
+          antes.
+        </li>
+        <li>El operador responde en 15 días hábiles; si no, se entiende resuelta a tu favor.</li>
+        <li>
+          Si tienes cláusula de permanencia, pueden cobrarte lo pendiente del cargo de conexión.
+        </li>
+      </ul>
+    </aside>
+  </section>
+
+  <template id="step-template">
+    <li class="step">
+      <h3 data-slot="title"></h3>
+      <p class="recipient">
+        Para: <span data-slot="recipient"></span>
+      </p>
+      <p class="note" data-slot="note"></p>
+      <p class="note" data-slot="cutoff" hidden></p>
+      <ul class="actions" data-slot="actions"></ul>
+      <pre data-slot="body" tabindex="0"></pre>
+      <button type="button" data-slot="copy">
+        Copiar texto
+      </button>
+      <details class="track">
+        <summary>Ya la envié: hacer seguimiento</summary>
+        <div class="row">
+          <label>
+            Fecha de envío <input type="date" name="sent" data-slot="sent" />
+          </label>
+          <label>
+            CUN <input name="cun" data-slot="cun" inputmode="numeric" autocomplete="off" />
+          </label>
+        </div>
+        <p data-slot="deadline"></p>
+        <a data-slot="reminder" download="recordatorio-pqr.ics" hidden>
+          Agregar recordatorio al calendario
+        </a>
+        <details data-slot="appeal-box" hidden>
+          <summary>Si la respuesta es negativa</summary>
+          <p class="hint">Tienes 10 días hábiles desde la respuesta para presentar este recurso.</p>
+          <pre data-slot="appeal" tabindex="0"></pre>
+          <button type="button" data-slot="copy-appeal">
+            Copiar recurso
+          </button>
+        </details>
+      </details>
+    </li>
+  </template>
+</Base>
+
+<script src="../scripts/wizard.ts"></script>

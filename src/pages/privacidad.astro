@@ -1,0 +1,61 @@
+---
+import Base from '../layouts/Base.astro';
+import { CLARO, TIGO, VERIFIED_ON } from '../lib/operators';
+---
+
+<Base
+  title="Privacidad y transparencia | De Tigo a Claro"
+  description="Qué pasa con tus datos en este sitio: se quedan en tu navegador."
+>
+  <h1>Privacidad y transparencia</h1>
+
+  <h2>Tus datos no salen de tu navegador</h2>
+  <ul class="benefits">
+    <li>El sitio no tiene servidor propio, base de datos, cuentas, analítica ni cookies.</li>
+    <li>
+      Lo que escribes se guarda solo en el almacenamiento local de tu navegador, para que no tengas
+      que repetirlo. Lo borras con el botón «Borrar mis datos».
+    </li>
+    <li>
+      La página declara una política de seguridad de contenido que impide al navegador enviar datos
+      a cualquier servidor.
+    </li>
+    <li>
+      Cuando abres tu correo o WhatsApp, eres tú quien envía la solicitud al operador, desde tu
+      propia cuenta.
+    </li>
+  </ul>
+
+  <h2>Quiénes somos</h2>
+  <p>
+    Un proyecto independiente y de código abierto. No estamos afiliados a Tigo ni a Claro y no
+    recibimos comisiones. Usamos sus nombres solo para identificar a quién va cada solicitud. Esto
+    no es asesoría jurídica.
+  </p>
+
+  <h2>De dónde salen los canales</h2>
+  <p>
+    Los destinatarios, correos, números y portales se tomaron el {VERIFIED_ON} de los sitios
+    oficiales de{' '}
+    <a href={TIGO.source} target="_blank" rel="noopener noreferrer">
+      Tigo
+    </a>{' '}
+    y{' '}
+    <a href={CLARO.source} target="_blank" rel="noopener noreferrer">
+      Claro
+    </a>
+    .
+  </p>
+  <p>
+    Si alguno cambió, usa las líneas de atención: Tigo {TIGO.phones}; Claro {CLARO.phones}.
+  </p>
+
+  <h2>Normas citadas</h2>
+  <ul class="benefits">
+    <li>
+      Resolución CRC 5050 de 2016, artículos 2.1.8.3 y 2.1.8.4, modificados por la Resolución CRC
+      8171 de 2026: terminación del contrato y canal digital exclusivo.
+    </li>
+    <li>Ley 1341 de 2009, artículo 54: respuesta en 15 días hábiles y silencio positivo.</li>
+  </ul>
+</Base>

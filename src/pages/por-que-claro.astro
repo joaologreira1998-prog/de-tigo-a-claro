@@ -1,0 +1,82 @@
+---
+import Base from '../layouts/Base.astro';
+import { HOME_BENEFITS, MOBILE_BENEFITS, type Benefit } from '../content/claro-benefits';
+import { CLARO, VERIFIED_ON } from '../lib/operators';
+
+const sections: { title: string; benefits: Benefit[]; coverage: string }[] = [
+  { title: 'Hogar', benefits: HOME_BENEFITS, coverage: CLARO.homeCoverage },
+  { title: 'Móvil', benefits: MOBILE_BENEFITS, coverage: CLARO.mobileCoverage },
+];
+---
+
+<Base
+  title="¿Me conviene pasarme a Claro? | De Tigo a Claro"
+  description="Lo que Claro ofrece en hogar y móvil, con su fuente, y los casos en que no conviene cambiarse."
+>
+  <h1>¿Me conviene pasarme a Claro?</h1>
+  <p>
+    Esto es lo que Claro publica en su propio sitio, consultado el {VERIFIED_ON}. Son afirmaciones
+    del operador: no las medimos nosotros. Precios y promociones cambian, así que míralos en la
+    fuente.
+  </p>
+
+  {sections.map(({ title, benefits, coverage }) => (
+    <section>
+      <h2>{title}</h2>
+      <ul class="benefits">
+        {benefits.map(({ claim, source }) => (
+          <li>
+            {claim}{' '}
+            <a href={source} target="_blank" rel="noopener noreferrer">
+              Fuente
+            </a>
+          </li>
+        ))}
+      </ul>
+      <p>
+        <a href={coverage} target="_blank" rel="noopener noreferrer">
+          Revisa primero la cobertura en tu dirección
+        </a>
+      </p>
+    </section>
+  ))}
+
+  <section>
+    <h2>Cuándo no conviene cambiarte</h2>
+    <ul class="benefits">
+      <li>
+        Claro no tiene cobertura de fibra en tu dirección o la señal móvil es débil en tu zona.
+      </li>
+      <li>
+        Tienes cláusula de permanencia vigente con Tigo: al cancelar te cobran lo pendiente del
+        cargo de conexión.
+      </li>
+      <li>
+        Tienes hogar y móvil juntos con descuento en Tigo y solo vas a mover uno: el que se queda
+        puede subir de precio.
+      </li>
+      <li>
+        La velocidad móvil 5G es tu prioridad: Tigo cita a Ookla Speedtest (primer semestre de 2026)
+        como la red 5G más rápida del país.{' '}
+        <a href="https://www.tigo.com.co/" target="_blank" rel="noopener noreferrer">
+          Fuente
+        </a>
+      </li>
+      <li>El precio total de Claro, con instalación y equipos, no mejora lo que pagas hoy.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Tus derechos al cambiarte</h2>
+    <ul class="benefits">
+      <li>Puedes conservar tu número móvil con la portabilidad; es gratis.</li>
+      <li>Antes de aceptar, el operador debe informarte precio, condiciones y permanencia.</li>
+      <li>Tigo debe recoger sus equipos sin costo y no puede frenar la cancelación por ellos.</li>
+    </ul>
+    <p>
+      <a class="button" href="/">
+        Empezar el cambio
+      </a>
+    </p>
+  </section>
+</Base>
