@@ -18,33 +18,40 @@ import { DOC_TYPES, MOBILE_PATTERN } from '../lib/request';
   <form id="wizard">
     <fieldset>
       <legend>1. ¿Qué tienes con Tigo?</legend>
-      <label class="choice">
-        <input type="checkbox" name="home" /> Hogar (internet, TV o fijo)
-      </label>
-      <label class="choice">
-        <input type="checkbox" name="mobile" /> Móvil
-      </label>
+      <div class="choices">
+        <label class="choice">
+          <input type="checkbox" name="home" /> Hogar (internet, TV o fijo)
+        </label>
+        <label class="choice">
+          <input type="checkbox" name="mobile" /> Móvil
+        </label>
+      </div>
     </fieldset>
 
     <fieldset data-when="mobile" hidden disabled>
       <legend>¿Quieres conservar tu número?</legend>
-      <label class="choice">
-        <input type="radio" name="keepNumber" value="yes" checked /> Sí, lo paso a Claro
-        (portabilidad)
-      </label>
-      <label class="choice">
-        <input type="radio" name="keepNumber" value="no" /> No, cancelo la línea y pierdo el número
-      </label>
+      <div class="choices">
+        <label class="choice">
+          <input type="radio" name="keepNumber" value="yes" checked /> Sí, lo paso a Claro
+          (portabilidad)
+        </label>
+        <label class="choice">
+          <input type="radio" name="keepNumber" value="no" /> No, cancelo la línea y pierdo el
+          número
+        </label>
+      </div>
     </fieldset>
 
     <fieldset>
       <legend>¿Tu factura venía de Movistar?</legend>
-      <label class="choice">
-        <input type="radio" name="provider" value="tigo" checked /> No, siempre fue Tigo
-      </label>
-      <label class="choice">
-        <input type="radio" name="provider" value="coltel" /> Sí, era Movistar
-      </label>
+      <div class="choices">
+        <label class="choice">
+          <input type="radio" name="provider" value="tigo" checked /> No, siempre fue Tigo
+        </label>
+        <label class="choice">
+          <input type="radio" name="provider" value="coltel" /> Sí, era Movistar
+        </label>
+      </div>
     </fieldset>
 
     <fieldset>
@@ -160,10 +167,12 @@ import { DOC_TYPES, MOBILE_PATTERN } from '../lib/request';
 
   <template id="step-template">
     <li class="step">
-      <h3 data-slot="title"></h3>
-      <p class="recipient">
-        Para: <span data-slot="recipient"></span>
-      </p>
+      <header class="card-head">
+        <h3 data-slot="title"></h3>
+        <p class="recipient">
+          Para: <span data-slot="recipient"></span>
+        </p>
+      </header>
       <p class="note" data-slot="note"></p>
       <p class="note" data-slot="cutoff" hidden></p>
       <ul class="actions" data-slot="actions"></ul>
