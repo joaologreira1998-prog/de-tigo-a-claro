@@ -271,7 +271,8 @@ summary {
 .rights {
   margin-top: 2rem;
   padding: 1.25rem;
-  border-left: 4px solid var(--accent);
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
   background: var(--card);
 }
 
